@@ -1,0 +1,10 @@
+Phân tích kỹ thuật
+1. Tại sao Hibernate bắt buộc phải có @Id?
+Trong thế giới Database, mỗi hàng (record) cần một Khóa chính (Primary Key) để định danh duy nhất.
+Hibernate là cầu nối giữa Java và DB, nên nó cần @Id để biết trường nào trong Class sẽ ánh xạ với
+Khóa chính đó. Nếu không có @Id, Hibernate sẽ không biết làm sao để thực hiện các thao tác như update
+hay delete đúng đối tượng, dẫn đến lỗi "No identifier specified".
+
+2. Cách cấu hình tên bảng khác với tên Class?
+Mặc định Hibernate sẽ lấy tên Class làm tên bảng. Để đổi tên theo ý muốn (ví dụ từ Medicine thành medicines),
+chúng ta sử dụng Annotation @Table(name = "tên_bảng") đặt ngay phía trên tên Class.
